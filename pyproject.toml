@@ -1,0 +1,22 @@
+[project]
+name = "gigaview"
+version = "0.1.0"
+description = "Repositório para o projeto gigaview-whl"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "minio==7.2.20",
+    "pika",
+]
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["gigaview*"]
+
+[project.scripts]
+queuecli = "gigaview.QueueService.DevTools.queue_cli:queue_cli_tool"
+start-queue-service = "gigaview.QueueService.DevTools.rabbitmq:start_rabbit"
