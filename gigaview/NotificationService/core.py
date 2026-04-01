@@ -1,4 +1,4 @@
-class NotifcationService:
+class NotificationService:
     def __init__(self, texto: str):
         self.notifcation = texto
 
